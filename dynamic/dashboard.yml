@@ -1,0 +1,21 @@
+http:
+  middlewares:
+    traefik-auth:
+      basicAuth:
+        users:
+          - "admin:$apr1$r73k9645$aCDWDp976E5JFUU15M7qQ/"
+
+  routers:
+    traefik-dashboard:
+      rule: "Host(`traefik.example.com`)"
+      entryPoints:
+        - websecure
+      service: api@internal
+      middlewares:
+        - traefik-auth
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: "example.com"
+            sans:
+              - "*.example.com"
